@@ -4,6 +4,7 @@
 
 Release 4.0.0 will bump ruby requirements so that it will require the oldest still supported ruby version.
 
+- [FEATURE] Add BT-127 (Invoice line note) via `LineItem#note`
 - [CHORE] Bump matrix to include 4.0 and remove unsupported ruby versions
 - [CHORE] Bump requirement to Ruby 3.3 as this is the last currently supported version (3.2 is eol as of 2026-04-01)
 

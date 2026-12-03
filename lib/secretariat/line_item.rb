@@ -41,6 +41,7 @@ module Secretariat
     :service_period_start, # if start present start & end are required
     :service_period_end, # end has to be on or after start (secretariat does not validate this)
     :basis_quantity,
+    :note, # EN16931 BT-127, free text on the line
     keyword_init: true
   ) do
 
@@ -160,6 +161,11 @@ module Secretariat
       xml['ram'].IncludedSupplyChainTradeLineItem do
         xml['ram'].AssociatedDocumentLineDocument do
           xml['ram'].LineID line_item_index
+          unless note.to_s.empty?
+            xml['ram'].IncludedNote do
+              xml['ram'].Content note
+            end
+          end
         end
         if (version == 2)
           xml['ram'].SpecifiedTradeProduct do
