@@ -958,7 +958,7 @@ module Secretariat
     end
 
     def test_line_note_is_written_when_given
-      invoice = make_de_invoice
+      invoice = make_eu_invoice
       invoice.line_items.first.note = 'Provision 12,00 % auf Netto-Leistungsbetrag 150,00 EUR'
       xml = invoice.to_xml(version: 2)
 
@@ -968,7 +968,7 @@ module Secretariat
     end
 
     def test_no_line_note_by_default
-      xml = make_de_invoice.to_xml(version: 2)
+      xml = make_eu_invoice.to_xml(version: 2)
 
       refute_match(%r{</ram:LineID>\s*<ram:IncludedNote>}, xml)
     end
