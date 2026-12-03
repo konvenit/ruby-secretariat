@@ -957,6 +957,22 @@ module Secretariat
       assert_equal [], Validator.new(xml, version: 2).validate_against_schematron
     end
 
+    def test_line_note_is_written_when_given
+      invoice = make_eu_invoice
+      invoice.line_items.first.note = 'Provision 12,00 % auf Netto-Leistungsbetrag 150,00 EUR'
+      xml = invoice.to_xml(version: 2)
+
+      assert_match(%r{<ram:LineID>1</ram:LineID>\s*<ram:IncludedNote>\s*<ram:Content>Provision 12,00 % auf Netto-Leistungsbetrag 150,00 EUR</ram:Content>\s*</ram:IncludedNote>}, xml)
+      assert_equal [], Validator.new(xml, version: 2).validate_against_schema
+      assert_equal [], Validator.new(xml, version: 2).validate_against_schematron
+    end
+
+    def test_no_line_note_by_default
+      xml = make_eu_invoice.to_xml(version: 2)
+
+      refute_match(%r{</ram:LineID>\s*<ram:IncludedNote>}, xml)
+    end
+
     def test_payment_terms_text_is_written_when_given
       invoice = make_eu_invoice
       invoice.payment_terms_text = 'Zahlbar innerhalb von 14 Tagen'
